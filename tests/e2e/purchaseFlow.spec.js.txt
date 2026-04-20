@@ -1,0 +1,11 @@
+const { test, expect } = require('../../fixtures/testFixtures');
+
+test('End-to-End Purchase Flow', async ({ loggedInPage }) => {
+  const page = loggedInPage;
+
+  await page.click('#product1');
+  await page.click('#addToCart');
+  await page.click('#checkout');
+
+  await expect(page.locator('#orderSuccess')).toBeVisible();
+});

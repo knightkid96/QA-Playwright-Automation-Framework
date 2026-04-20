@@ -1,0 +1,7 @@
+const fs = require('fs');
+
+function log(message) {
+  fs.appendFileSync('reports/log.txt', message + '\n');
+}
+
+module.exports = log;
